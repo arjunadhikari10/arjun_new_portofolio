@@ -459,19 +459,25 @@
     });
   });
 
-  // Slideshows (reusable, vanilla)
+  // Slideshows (reusable, vanilla) — autoplay + manual prev/next/dots/play-pause
   document.querySelectorAll('[data-slideshow]').forEach(root => {
     const slides = root.querySelectorAll('.slide');
     if (!slides.length) return;
     const interval = parseInt(root.dataset.interval || '4000', 10);
     const dotsWrap = root.querySelector('.dots');
     const caption = root.parentElement.querySelector('.slideshow-caption');
-    let idx = 0, timer = null, paused = false;
+    const prevBtn = root.querySelector('[data-nav="prev"]');
+    const nextBtn = root.querySelector('[data-nav="next"]');
+    const playBtn = root.querySelector('[data-play]');
+    let idx = 0, timer = null, paused = false, autoplay = true;
 
     if (dotsWrap) {
       slides.forEach((_, i) => {
         const d = document.createElement('span');
+        d.setAttribute('role', 'button');
+        d.setAttribute('aria-label', 'Go to slide ' + (i + 1));
         if (i === 0) d.classList.add('active');
+        d.addEventListener('click', () => { show(i); restart(); });
         dotsWrap.appendChild(d);
       });
     }
@@ -491,8 +497,23 @@
         }
       }
     }
-    function start(){ stop(); timer = setInterval(() => { if (!paused) show(idx + 1); }, interval); }
+    function start(){ stop(); if (!autoplay) return; timer = setInterval(() => { if (!paused) show(idx + 1); }, interval); }
     function stop(){ if (timer) { clearInterval(timer); timer = null; } }
+    function restart(){ if (autoplay) start(); }
+
+    if (prevBtn) prevBtn.addEventListener('click', () => { show(idx - 1); restart(); });
+    if (nextBtn) nextBtn.addEventListener('click', () => { show(idx + 1); restart(); });
+    if (playBtn) {
+      const icPause = playBtn.querySelector('.ic-pause');
+      const icPlay  = playBtn.querySelector('.ic-play');
+      playBtn.addEventListener('click', () => {
+        autoplay = !autoplay;
+        playBtn.title = autoplay ? 'Pause autoplay' : 'Play autoplay';
+        playBtn.setAttribute('aria-label', playBtn.title);
+        if (icPause && icPlay) { icPause.style.display = autoplay ? '' : 'none'; icPlay.style.display = autoplay ? 'none' : ''; }
+        autoplay ? start() : stop();
+      });
+    }
 
     root.addEventListener('mouseenter', () => { paused = true; });
     root.addEventListener('mouseleave', () => { paused = false; });
