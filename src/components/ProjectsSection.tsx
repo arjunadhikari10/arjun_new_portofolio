@@ -53,9 +53,9 @@ const projects: Project[] = [
     subtitle: "Concept Development • Live Demo Available",
     description: "Conceptual environmental monitoring system developed during PleasHack hackathon, focusing on sustainability and ecological data collection.",
     tags: ["Hackathon", "Concept", "Environment"],
-    link: "https://ecoscan.arjunadhikari10.com.np/",
+    link: "https://plasticfree.arjunadhikari10.com.np/",
     featured: true,
-    embedUrl: "https://ecoscan.arjunadhikari10.com.np/",
+    embedUrl: "https://plasticfree.arjunadhikari10.com.np/",
   },
   {
     icon: Calculator,
