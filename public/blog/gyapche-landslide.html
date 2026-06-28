@@ -112,8 +112,19 @@
   .slideshow .slide.active { opacity: 1; }
   .slideshow .slide img { width:100%; height:100%; object-fit: cover; }
   .slideshow .dots { position: absolute; bottom: 12px; left: 0; right: 0; display:flex; justify-content:center; gap:6px; z-index: 2; }
-  .slideshow .dots span { width: 6px; height: 6px; border-radius: 9999px; background: rgba(255,255,255,.5); transition: all .3s; }
-  .slideshow .dots span.active { background:#fff; width: 18px; }
+  .slideshow .dots span { width: 8px; height: 8px; border-radius: 9999px; background: rgba(255,255,255,.5); transition: all .3s; cursor: pointer; }
+  .slideshow .dots span.active { background:#fff; width: 20px; }
+  .slideshow .nav-btn { position:absolute; top:50%; transform:translateY(-50%); width:38px; height:38px; border-radius:9999px; background:rgba(15,23,42,.55); color:#fff; display:flex; align-items:center; justify-content:center; border:none; cursor:pointer; z-index:3; opacity:0; transition: opacity .3s, background .2s; backdrop-filter: blur(4px); }
+  .slideshow:hover .nav-btn { opacity:1; }
+  .slideshow .nav-btn:hover { background:rgba(15,23,42,.85); }
+  .slideshow .nav-btn.prev { left: 10px; }
+  .slideshow .nav-btn.next { right: 10px; }
+  .slideshow .play-btn { position:absolute; top:10px; right:10px; width:32px; height:32px; border-radius:9999px; background:rgba(15,23,42,.55); color:#fff; display:flex; align-items:center; justify-content:center; border:none; cursor:pointer; z-index:3; opacity:0; transition: opacity .3s, background .2s; backdrop-filter: blur(4px); }
+  .slideshow:hover .play-btn { opacity:1; }
+  .slideshow .play-btn:hover { background:rgba(15,23,42,.85); }
+  @media (max-width: 640px) {
+    .slideshow .nav-btn, .slideshow .play-btn { opacity: 1; }
+  }
   .slideshow-caption { transition: opacity .4s ease; }
   @media (max-width: 640px) {
     .article-figure { margin: 2rem auto; }
@@ -192,9 +203,9 @@
     <article class="prose-article max-w-prose mx-auto w-full">
       <section id="introduction" class="fade-in scroll-mt-24">
         <h2>When the Ground Beneath You Keeps Moving</h2>
-        <p>For the communities of Wards 3 and 4 in Manthali Municipality, Ramechhap, landslides are not abstract concepts. They are part of daily life—something you see, hear, and sometimes fear in silence.</p>
-        <p>Enter the Gyapche Landslide—one of Nepal's largest, most persistent, and most daunting active landslides. Having first broken ground back in 1954, this massive geological monster now spans elevations from 476 m to a staggering 2,091 m, covering over 4.4 square kilometers. It doesn't just reshape the topography—it actively threatens more than 250 households, vast stretches of fertile agricultural land, the vital Ranjor Suspension Bridge, and the regional lifeline: Manthali Airport.</p>
-        <p>For our final year civil engineering undergraduate project, we chose not to look away. Instead, we packed our bags, loaded our software, and set out to understand this mountain in motion—from every angle we could.</p>
+        <p>For the communities of Wards 3 and 4 in Manthali Municipality, Ramechhap, landslides are not abstract concepts. They are part of daily life, something you see, hear, and sometimes fear in silence.</p>
+        <p>Enter the Gyapche Landslide, one of Nepal's largest, most persistent, and most daunting active landslides. Having first broken ground back in 1954, this massive geological monster now spans elevations from 476 m to a staggering 2,091 m, covering over 4.4 square kilometers. It doesn't just reshape the topography, it actively threatens more than 250 households, vast stretches of fertile agricultural land, the vital Ranjor Suspension Bridge, and the regional lifeline: Manthali Airport.</p>
+        <p>For our final year civil engineering undergraduate project, we chose not to look away. Instead, we packed our bags, loaded our software, and set out to understand this mountain in motion, from every angle we could.</p>
       </section>
 
       <div class="divider"><span></span><span></span><span></span></div>
@@ -202,9 +213,9 @@
       <section id="boots" class="fade-in scroll-mt-24">
         <h2>Boots on the Ground: Two Wheels, Heavy Packs, and Local Hospitality</h2>
         <p>Science on paper is neat. Science in the Himalayas is an adventure.</p>
-        <p>We conducted two field stints—3 days during the height of the monsoon and 6 days during the post-monsoon period. As four undergraduate students arriving in Manthali, we quickly realized that investigating a landslide of this scale requires a village. Literally.</p>
-        <p>The distance between Manthali Bazaar and the landslide's crown up in Kangba is enormous—commuting daily was out of the question. The local mayor stepped in and generously provided us with a motorbike. Our senior, Mr. Subash Thakuri, lent us another. Now mobilized as a four-person, two-bike team, we rode up winding, rugged mountain trails measuring the strike and dip and evaluating RMR ratings of exposed rock faces.</p>
-        <p>We stayed with a welcoming local family in Naudanda—right in the heart of the action. From there we hiked into the crown zone of Kangba the next day.</p>
+        <p>We conducted two field stints, 3 days during the height of the monsoon and 6 days during the post-monsoon period. As four undergraduate students arriving in Manthali, we quickly realized that investigating a landslide of this scale requires a village. Literally.</p>
+        <p>The distance between Manthali Bazaar and the landslide's crown up in Kangba is enormous, commuting daily was out of the question. The local mayor stepped in and generously provided us with a motorbike. Our senior, Mr. Subash Thakuri, lent us another. Now mobilized as a four-person, two-bike team, we rode up winding, rugged mountain trails measuring the strike and dip and evaluating RMR ratings of exposed rock faces.</p>
+        <p>We stayed with a welcoming local family in Naudanda, right in the heart of the action. From there we hiked into the crown zone of Kangba the next day.</p>
         <p><em>Nothing prepares you for that moment.</em></p>
         <p>Standing at the head of the Gyapche landslide for the very first time, the four of us went quiet. The ground beneath our feet was cracked and displaced. Somewhere below us, we could hear the continuous rumble of rockfall—not occasional, not distant, but constant. A living, breathing, collapsing mountain. We watched rocks detach and tumble without warning, and every time one did, our hearts jumped. We were scared. There is no other honest way to say it.</p>
         <p>We were four undergraduate students, standing on an actively failing slope, asking ourselves—can we actually study this?</p>
@@ -220,6 +231,9 @@
             <div class="slide"><img src="https://i.postimg.cc/3Jg3fkZC/sample.avif" alt="Sample collection" data-caption="Collecting soil and rock samples — this location disappeared during a later field visit due to continued slope movement" /></div>
             <div class="slide"><img src="https://i.postimg.cc/htWffF2C/budo-2.avif" alt="Discussion with locals" data-caption="Discussion with local residents regarding livelihood and landslide impact" /></div>
             <div class="slide"><img src="https://i.postimg.cc/MTrCXSb3/kii.avif" alt="Key informant interview" data-caption="Key Informant Interviews to understand the social and economic consequences of the landslide" /></div>
+            <button class="nav-btn prev" aria-label="Previous slide" data-nav="prev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+            <button class="nav-btn next" aria-label="Next slide" data-nav="next"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+            <button class="play-btn" aria-label="Pause autoplay" data-play title="Pause autoplay"><svg class="ic-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="ic-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M8 5v14l11-7z"/></svg></button>
             <div class="dots" aria-hidden="true"></div>
           </div>
           <figcaption class="slideshow-caption">The families who were so welcoming and let us stay with them in Naudanda.</figcaption>
@@ -240,6 +254,9 @@
             <div class="slide"><img src="https://i.postimg.cc/y6RKWDtn/sieve.avif" alt="Sieve analysis" data-caption="Grain size distribution testing using sieve analysis" /></div>
             <div class="slide"><img src="https://i.postimg.cc/kgmg7Q5j/plt.avif" alt="Point Load Test" data-caption="Point Load Test conducted at the Department of Mines and Geology" /></div>
             <div class="slide"><img src="https://i.postimg.cc/SR4mmqSq/IMG-3830.avif" alt="Direct shear test" data-caption="Direct shear test to determine the shear strength parameters of the soil" /></div>
+            <button class="nav-btn prev" aria-label="Previous slide" data-nav="prev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+            <button class="nav-btn next" aria-label="Next slide" data-nav="next"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+            <button class="play-btn" aria-label="Pause autoplay" data-play title="Pause autoplay"><svg class="ic-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="ic-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M8 5v14l11-7z"/></svg></button>
             <div class="dots" aria-hidden="true"></div>
           </div>
           <figcaption class="slideshow-caption">Hydrometer analysis performed at Pulchowk Campus Geotechnical Laboratory</figcaption>
@@ -272,6 +289,9 @@
             <div class="slide active"><img src="https://i.postimg.cc/0yTdkHwp/Team.avif" alt="Research team" data-caption="The research team during the Gyapche Landslide investigation" /></div>
             <div class="slide"><img src="https://i.postimg.cc/mkf07SKx/awards.avif" alt="Award" data-caption="Best Undergraduate Geotechnical Project Award presented by Nepal Geotechnical Society (NGS)" /></div>
             <div class="slide"><img src="https://i.postimg.cc/QtbMzHDS/supervisor.avif" alt="Team with supervisor" data-caption="Research team with project supervisor after receiving the Best Undergraduate Geotechnical Project Award" /></div>
+            <button class="nav-btn prev" aria-label="Previous slide" data-nav="prev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+            <button class="nav-btn next" aria-label="Next slide" data-nav="next"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+            <button class="play-btn" aria-label="Pause autoplay" data-play title="Pause autoplay"><svg class="ic-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="ic-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M8 5v14l11-7z"/></svg></button>
             <div class="dots" aria-hidden="true"></div>
           </div>
           <figcaption class="slideshow-caption">The research team during the Gyapche Landslide investigation</figcaption>
@@ -439,19 +459,25 @@
     });
   });
 
-  // Slideshows (reusable, vanilla)
+  // Slideshows (reusable, vanilla) — autoplay + manual prev/next/dots/play-pause
   document.querySelectorAll('[data-slideshow]').forEach(root => {
     const slides = root.querySelectorAll('.slide');
     if (!slides.length) return;
     const interval = parseInt(root.dataset.interval || '4000', 10);
     const dotsWrap = root.querySelector('.dots');
     const caption = root.parentElement.querySelector('.slideshow-caption');
-    let idx = 0, timer = null, paused = false;
+    const prevBtn = root.querySelector('[data-nav="prev"]');
+    const nextBtn = root.querySelector('[data-nav="next"]');
+    const playBtn = root.querySelector('[data-play]');
+    let idx = 0, timer = null, paused = false, autoplay = true;
 
     if (dotsWrap) {
       slides.forEach((_, i) => {
         const d = document.createElement('span');
+        d.setAttribute('role', 'button');
+        d.setAttribute('aria-label', 'Go to slide ' + (i + 1));
         if (i === 0) d.classList.add('active');
+        d.addEventListener('click', () => { show(i); restart(); });
         dotsWrap.appendChild(d);
       });
     }
@@ -471,8 +497,23 @@
         }
       }
     }
-    function start(){ stop(); timer = setInterval(() => { if (!paused) show(idx + 1); }, interval); }
+    function start(){ stop(); if (!autoplay) return; timer = setInterval(() => { if (!paused) show(idx + 1); }, interval); }
     function stop(){ if (timer) { clearInterval(timer); timer = null; } }
+    function restart(){ if (autoplay) start(); }
+
+    if (prevBtn) prevBtn.addEventListener('click', () => { show(idx - 1); restart(); });
+    if (nextBtn) nextBtn.addEventListener('click', () => { show(idx + 1); restart(); });
+    if (playBtn) {
+      const icPause = playBtn.querySelector('.ic-pause');
+      const icPlay  = playBtn.querySelector('.ic-play');
+      playBtn.addEventListener('click', () => {
+        autoplay = !autoplay;
+        playBtn.title = autoplay ? 'Pause autoplay' : 'Play autoplay';
+        playBtn.setAttribute('aria-label', playBtn.title);
+        if (icPause && icPlay) { icPause.style.display = autoplay ? '' : 'none'; icPlay.style.display = autoplay ? 'none' : ''; }
+        autoplay ? start() : stop();
+      });
+    }
 
     root.addEventListener('mouseenter', () => { paused = true; });
     root.addEventListener('mouseleave', () => { paused = false; });
