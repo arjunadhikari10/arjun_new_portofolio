@@ -36,7 +36,7 @@ const researchItems: Research[] = [
     extra: "Expected completion: March 2026",
   },
   {
-    status: "published",
+    status: "ongoing",
     title: "Potential GLOF Initiation Pathways at Tsho Rolpa Glacial Lake, Nepal: A Scenario-Based Multiphase Modelling Approach Using r.avaflow",
     description: "Four scenarios modelled using multiphase r.avaflow simulations: three impact-generated GLOF scenarios (Loc-A, Loc-B, Loc-C) and one direct moraine-dam failure scenario (Loc-D).",
     funding: "Independent Research",
