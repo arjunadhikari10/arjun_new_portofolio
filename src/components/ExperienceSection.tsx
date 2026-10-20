@@ -1,83 +1,26 @@
 import { motion } from "framer-motion";
 import { Beaker, GraduationCap, Building2, Users, Mic2 } from "lucide-react";
 
-const education = [
-  { year: "2021–2026", title: "Pulchowk Campus, IOE", detail: "B.E. in Civil Engineering — Tribhuvan University, Lalitpur" },
-  { year: "2019–2021", title: "SOS Hermann Gmeiner HSS", detail: "Science Faculty — Gandaki, Pokhara • GPA: 3.78/4.0" },
-  { year: "2006–2019", title: "Dhawalagiri Boarding School", detail: "Primary & Secondary Education (SEE) — Kaski, Nepal • GPA: 3.85/4.0" },
-];
-
-const labs = [
-  {
-    icon: Beaker,
-    title: "HydroLab",
-    org: "University of Cincinnati",
-    year: "2025",
-    description: "Selected for hydrological research and modeling — international collaboration opportunity.",
-    badge: "Selected",
-  },
-  {
-    icon: Beaker,
-    title: "Kathmandu Valley GeoLab",
-    org: "IOE Pulchowk Campus & Duke University",
-    year: "2025",
-    description: "Collaborative geoscience research on Kathmandu Valley's geological and hydrological systems.",
-    badge: "Selected",
-  },
-  {
-    icon: Beaker,
-    title: "Multi Hazard Risk Assessment Lab",
-    org: "IOE Pulchowk Campus",
-    year: "Ongoing",
-    description: "Research on multi-hazard risk assessment methodologies for Nepal's vulnerable terrain.",
-    badge: "Active",
-  },
-];
+import { education, professionalExperience } from "@/lib/cv-profile";
 
 const leadership = [
-  {
-    icon: Building2,
-    title: "Intern – CodSoft",
-    detail: "Programming, data handling & technical problem-solving.",
-  },
-  {
-    icon: Users,
-    title: "Former President – SOKES",
-    detail: "Society of Kaski Engineering Students, 2081. Organized first-ever Stand-Up Comedy at Pulchowk Campus.",
-  },
-  {
-    icon: GraduationCap,
-    title: "Class Representative",
-    detail: "3 Semesters — liaison between students and faculty for academic coordination.",
-  },
-  {
-    icon: Mic2,
-    title: "Coordinator – Civil Talk Series",
-    detail: "Pre-event of Aadhar-2081. Organized technical talk sessions.",
-  },
+  { icon: Users, title: "Executive Member – SOKES", detail: "Society of Kaski Engineering Students, Pulchowk Campus, Tribhuvan University • 2023–2024." },
+  { icon: GraduationCap, title: "Class Representative", detail: "Section AB • 3rd, 4th and 5th semesters." },
+  { icon: Mic2, title: "Coordinator – Civil Talk Series", detail: "Coordinated four Civil Talk Series events." },
+  { icon: Mic2, title: "Speaker – Mountains in the Changing World", detail: "Contributed as a conference speaker." },
+  { icon: Beaker, title: "Participant – Geomandu 2025", detail: "International Geotechnical Conference." },
+  { icon: Users, title: "CESS Volunteer", detail: "Volunteered in various CESS-organized competitions." },
 ];
 
 const ExperienceSection = () => {
   return (
     <section id="experience" className="py-24 bg-card">
       <div className="container mx-auto px-6 max-w-5xl">
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <p className="text-primary font-heading tracking-[0.2em] uppercase text-xs mb-3">Career</p>
-          <h2 className="font-heading text-3xl md:text-5xl font-bold">
-            <span className="text-gradient">Experience</span> & Leadership
-          </h2>
-        </motion.div>
-
         {/* Education */}
         <div className="mb-16">
-          <h3 className="font-heading text-lg font-semibold mb-6 flex items-center gap-2">
-            <GraduationCap className="w-5 h-5 text-primary" /> Education
-          </h3>
+          <h2 className="font-heading text-3xl md:text-5xl font-bold mb-10 flex items-center gap-3">
+            <GraduationCap className="w-7 h-7 text-primary" /> Education
+          </h2>
           <div className="relative max-w-xl">
             <div className="absolute left-4 top-0 bottom-0 w-px bg-border" />
             {education.map((item, i) => (
@@ -98,13 +41,25 @@ const ExperienceSection = () => {
           </div>
         </div>
 
-        {/* Lab Experience */}
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-center mb-16"
+        >
+          <p className="text-primary font-heading tracking-[0.2em] uppercase text-xs mb-3">Career</p>
+          <h2 className="font-heading text-3xl md:text-5xl font-bold">
+            <span className="text-gradient">Experience</span> & Leadership
+          </h2>
+        </motion.div>
+
+        {/* Professional Experience */}
         <div className="mb-16">
           <h3 className="font-heading text-lg font-semibold mb-6 flex items-center gap-2">
-            <Beaker className="w-5 h-5 text-primary" /> Research Labs
+            <Building2 className="w-5 h-5 text-primary" /> Professional Experience
           </h3>
-          <div className="grid md:grid-cols-3 gap-5">
-            {labs.map((lab, i) => (
+          <div className="grid md:grid-cols-2 gap-5">
+            {professionalExperience.map((lab, i) => (
               <motion.div
                 key={lab.title}
                 initial={{ opacity: 0, y: 20 }}
@@ -114,7 +69,7 @@ const ExperienceSection = () => {
                 className="group p-6 rounded-2xl border border-border bg-background hover:border-primary/30 hover:glow transition-all duration-300"
               >
                 <div className="flex items-center justify-between mb-3">
-                  <lab.icon className="w-6 h-6 text-primary" />
+                  <Building2 className="w-6 h-6 text-primary" />
                   <span className="px-2.5 py-0.5 rounded-full bg-primary/15 text-primary text-[10px] font-heading font-semibold">
                     {lab.badge}
                   </span>

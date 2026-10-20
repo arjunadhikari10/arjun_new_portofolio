@@ -5,7 +5,7 @@ const highlights = [
   { icon: FlaskConical, label: "NAST Funded Research" },
   { icon: Database, label: "Data-Driven Engineering" },
   { icon: Brain, label: "Machine Learning + GIS" },
-  { icon: MapPin, label: "Nepal Flying Labs" },
+  { icon: MapPin, label: "Engineer at CMTL" },
 ];
 
 const AboutSection = () => {
@@ -45,13 +45,13 @@ const AboutSection = () => {
               <span className="text-gradient">Explorer.</span>
             </h2>
             <p className="text-muted-foreground text-lg leading-relaxed mb-4">
-              I'm a final-year Civil Engineering student at <span className="text-foreground font-medium">Pulchowk Campus, IOE</span> — originally from the lake city of Pokhara. My work sits at the intersection of geotechnical engineering, data science, and geospatial analysis.
+              I'm a Civil Engineering graduate of <span className="text-foreground font-medium">Pulchowk Campus, IOE, Tribhuvan University</span> — originally from the lake city of Pokhara. I completed my degree in 2026 with 74.02% (First Division). My work sits at the intersection of geotechnical engineering, computational geomechanics, and geospatial analysis.
             </p>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              I specialize in <span className="text-foreground">groundwater modeling</span>, <span className="text-foreground">landslide analysis</span>, and <span className="text-foreground">climate-induced geohazard assessment</span>. My research has been funded by the Nepal Academy of Science and Technology (NAST) and Nepal Flying Labs, with journal submissions to Groundwater for Sustainable Development.
+              My research focuses on <span className="text-foreground">groundwater modeling</span>, <span className="text-foreground">slope stability and landslides</span>, and <span className="text-foreground">hydro-mechanical geohazards</span>. My groundwater manuscript is under review at PLOS Sustainability and Transformation, with further work on GLOF modelling, excavation support, and soil–structure interaction.
             </p>
             <p className="text-muted-foreground leading-relaxed mb-8">
-              Selected for HydroLab (University of Cincinnati) and Kathmandu Valley GeoLab (IOE–Duke University collaboration), I bring an interdisciplinary approach combining civil engineering fundamentals with machine learning and GIS-driven insights.
+              I work as an Engineer at Central Material Testing Laboratory and Consultancy Services (CMTL), carrying out site coordination and material and geotechnical testing. Previously, I investigated Kaligandaki Corridor landslides as a research intern at NAST. I aim to pursue a Master's in Geotechnical Engineering, with interests in seismic engineering, soil stabilization, and soil–structure interaction.
             </p>
 
             <div className="grid grid-cols-2 gap-3">
