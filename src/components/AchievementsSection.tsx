@@ -19,15 +19,17 @@ const medalConfig: Record<MedalType, { emoji: string; color: string; bg: string;
 };
 
 const achievements: Achievement[] = [
-  { medal: "gold", title: "Winner – Sankalpa-2025 Model Making", event: "Sankalpa 2025", year: "2025" },
-  { medal: "gold", title: "Winner – Cross Connect Clash", event: "Nirmaan ISCE 2025, India", year: "2025" },
-  { medal: "gold", title: "1st Place – Civil Engineering Hackathon", event: "National Level", year: "2024" },
-  { medal: "gold", title: "1st Place – National-Level Ideathon", event: "National Level", year: "2024" },
-  { medal: "gold", title: "1st Place – Mix Design Competition", event: "Orbit Expo", year: "2024" },
-  { medal: "silver", title: "2nd Place – Geotechnical Model Competition", event: "Inter-Campus", year: "2024" },
-  { medal: "silver", title: "2nd Place – Mix Design Competition", event: "KEC", year: "2024" },
-  { medal: "silver", title: "2nd Place – Model Competition", event: "Thapathali Campus", year: "2024" },
-  { medal: "bronze", title: "3rd Place – Model Competition", event: "KEC", year: "2024" },
+  { medal: "gold", title: "Winner – Best Undergraduate Geotechnical Project Award", event: "Nepal Geotechnical Society (NGS)", year: "2026" },
+  { medal: "gold", title: "Winner – Cross Connect Clash", event: "B.M.S College of Engineering, India", year: "2025" },
+  { medal: "gold", title: "Winner – Sankalpa-2025 Model Making", event: "National Civil Engineering Exhibition, Kathmandu University", year: "2025" },
+  { medal: "gold", title: "Winner – National Civil Engineering Hackathon", event: "CESS, Pulchowk Campus", year: "2025" },
+  { medal: "gold", title: "Winner – Prastab-2 National Level Ideathon", event: "Kathmandu Valley LEO Club, Pulchowk Campus", year: "2024" },
+  { medal: "gold", title: "Winner – Mix Design Competition", event: "Orbit Engineering Expo 2.0", year: "2025" },
+  { medal: "silver", title: "1st Runner-Up – Geotechnical Model Competition", event: "Nepal Geotechnical Society, National Level", year: "2024" },
+  { medal: "silver", title: "1st Runner-Up – Yathartha Model Competition 2024", event: "Thapathali Campus, National Level", year: "2024" },
+  { medal: "silver", title: "1st Runner-Up – Yathartha Model Competition 2025", event: "Thapathali Campus, National Level", year: "2025" },
+  { medal: "silver", title: "1st Runner-Up – Mix Design Competition", event: "Kathmandu Engineering College", year: "2025" },
+  { medal: "bronze", title: "2nd Runner-Up – Dristi Model Competition", event: "Kathmandu Engineering College, National Level", year: "2025" },
   { medal: "special", title: "Popular Choice Award", event: "LOCUS", year: "2024" },
 ];
 

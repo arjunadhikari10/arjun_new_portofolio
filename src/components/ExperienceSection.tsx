@@ -4,7 +4,7 @@ import { Beaker, GraduationCap, Building2, Users, Mic2 } from "lucide-react";
 import { education, professionalExperience } from "@/lib/cv-profile";
 
 const leadership = [
-  { icon: Users, title: "Executive Member – SOKES", detail: "Society of Kaski Engineering Students, Pulchowk Campus, Tribhuvan University • 2023–2024." },
+  { icon: Users, title: "President – SOKES", detail: "Society of Kaski Engineering Students, Pulchowk Campus, Tribhuvan University • 2023–2024." },
   { icon: GraduationCap, title: "Class Representative", detail: "Section AB • 3rd, 4th and 5th semesters." },
   { icon: Mic2, title: "Coordinator – Civil Talk Series", detail: "Coordinated four Civil Talk Series events." },
   { icon: Mic2, title: "Speaker – Mountains in the Changing World", detail: "Contributed as a conference speaker." },
