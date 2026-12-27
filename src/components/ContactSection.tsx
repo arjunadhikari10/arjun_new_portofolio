@@ -5,7 +5,7 @@ const socials = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/arjunadhikari10/" },
   { label: "GitHub", href: "https://github.com/arjunadhikari10" },
   { label: "Facebook", href: "https://www.facebook.com/geneius.b.arjun/" },
-  { label: "Instagram", href: "https://github.com/arjunadhikari10" },
+  { label: "Instagram", href: "https://www.instagram.com/arjunadhikari_10/" },
 ];
 
 const contactInfo = [
@@ -67,7 +67,7 @@ const ContactSection = () => {
             {/* Socials */}
             <div className="pt-4">
               <p className="text-xs text-muted-foreground font-heading uppercase tracking-widest mb-3">Follow me</p>
-              <div className="flex gap-3">
+              <div className="flex flex-wrap gap-3">
                 {socials.map((s) => (
                   <a
                     key={s.label}

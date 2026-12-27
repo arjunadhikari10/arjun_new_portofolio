@@ -1,16 +1,9 @@
 import { motion } from "framer-motion";
 import { Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import cvAsset from "@/assets/arjun-cv.asset.json";
+import { CV_URL } from "@/lib/cv-profile";
 
 const CVSection = () => {
-  const handleDownload = () => {
-    const link = document.createElement("a");
-    link.href = cvAsset.url;
-    link.download = "Arjun_Adhikari_CV.pdf";
-    link.click();
-  };
-
   return (
     <section id="cv" className="py-24">
       <div className="container mx-auto px-6 max-w-4xl">
@@ -25,10 +18,12 @@ const CVSection = () => {
             My <span className="text-gradient">CV</span>
           </h2>
           <Button
-            onClick={handleDownload}
+            asChild
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-primary-foreground font-heading font-medium text-sm hover:scale-105 transition-transform"
           >
-            <Download className="w-4 h-4" /> Download CV
+            <a href={CV_URL} download="Arjun_Adhikari_CV.pdf">
+              <Download className="w-4 h-4" /> Download CV
+            </a>
           </Button>
         </motion.div>
       </div>

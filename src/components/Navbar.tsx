@@ -5,6 +5,7 @@ import { useTheme } from "./ThemeProvider";
 
 const links = [
   { label: "Home", href: "#home" },
+  { label: "Lab", href: "#lab" },
   { label: "Projects", href: "#projects" },
   { label: "Research", href: "#research" },
   { label: "Skills", href: "#skills" },
@@ -27,7 +28,7 @@ const Navbar = () => {
           AA
         </a>
 
-        <nav className="hidden lg:flex gap-6 items-center">
+        <nav className="hidden lg:flex gap-4 xl:gap-6 items-center">
           {links.map((l) => (
             <a
               key={l.label}
@@ -54,7 +55,7 @@ const Navbar = () => {
           >
             {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
-          <button onClick={() => setOpen(!open)} className="text-foreground">
+          <button onClick={() => setOpen(!open)} className="text-foreground" aria-label="Menu" aria-expanded={open}>
             {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>

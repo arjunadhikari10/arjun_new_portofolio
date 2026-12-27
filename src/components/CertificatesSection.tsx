@@ -1,7 +1,13 @@
 import { motion } from "framer-motion";
-import { Award, Globe, Wrench, BookOpen } from "lucide-react";
+import { Award, Globe, Wrench, BookOpen, Satellite } from "lucide-react";
 
 const certificates = [
+  {
+    icon: Satellite,
+    title: "UTOKYO/ICG GNSS Training 2026",
+    issuer: "NAST, Khumaltar • 21–25 December 2026",
+    description: "Selected participant in a five-day GNSS training led by The University of Tokyo, including static and kinematic positioning and a team field study of traffic congestion.",
+  },
   {
     icon: Award,
     title: "Shark Tank Civil – Participant",

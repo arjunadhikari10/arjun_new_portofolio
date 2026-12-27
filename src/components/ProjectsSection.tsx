@@ -35,15 +35,36 @@ const projects: Project[] = [
     icon: CloudRain,
     title: "AET & Landslide Exposure Research",
     subtitle: "Rainfall-Induced Geohazards",
-    description: "Research team member at NAST (2025–Present), evaluating time-dependent road-cut slope stability, progressive failure, and critical allowable exposure time under changing rainfall, soil, slope, and groundwater conditions.",
+    description: "Leading researcher on a NAST project (2025–Present), evaluating time-dependent road-cut slope stability, progressive failure, and critical allowable exposure time under changing rainfall, soil, slope, and groundwater conditions.",
     tags: ["Slope Stability", "NAST", "Progressive Failure"],
     thumbnail: "https://i.postimg.cc/ncyKq4pC/AET.avif",
   },
   {
     icon: Building2,
+    title: "Khairang Primary Health Building",
+    subtitle: "Professional Consultancy • Ongoing",
+    description: "Geotechnical investigation and crack assessment: assessing ground deformation and diagnosing the geotechnical causes of settlement and cracking in an existing primary health building.",
+    tags: ["CMTL", "Settlement", "Crack Assessment"],
+  },
+  {
+    icon: Mountain,
+    title: "Site Investigation & Slope Stability, Kakrabari",
+    subtitle: "Professional Consultancy • Completed",
+    description: "Field investigation with SPT and DCPT to characterize subsurface soil, evaluate bearing capacity for foundation assessment, and assess slope stability.",
+    tags: ["CMTL", "SPT", "DCPT", "Bearing Capacity"],
+  },
+  {
+    icon: Building2,
+    title: "NDT & Material Testing, Nawalpur District Offices",
+    subtitle: "Professional Consultancy",
+    description: "Non-destructive testing at more than 700 points, sub-base and base soil testing on 18 samples, and construction material testing for district offices in Nawalpur.",
+    tags: ["CMTL", "700+ NDT Points", "18 Soil Samples", "Material Testing"],
+  },
+  {
+    icon: Building2,
     title: "Smart Traffic Management System",
     subtitle: "Computer Vision Application",
-    description: "Real-time adaptive traffic signal control using YOLO-based computer vision for heterogeneous urban traffic. Manuscript under revision; InJET-InDev (under review).",
+    description: "Real-time adaptive traffic signal control using YOLO-based computer vision for heterogeneous urban traffic. Manuscript under review at InJET-InDev.",
     tags: ["Python", "OpenCV", "ML"],
     thumbnail: "https://i.postimg.cc/8crDWQmG/traffic-model.avif",
   },
@@ -109,104 +130,51 @@ const LiveDemoEmbed = ({ project }: { project: Project }) => {
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      className="max-w-5xl mx-auto mt-12"
+      className="rounded-2xl border border-primary/40 ring-1 ring-primary/20 bg-card overflow-hidden shadow-lg shadow-primary/10 flex flex-col"
     >
-      <div className="relative rounded-2xl border border-primary/40 ring-1 ring-primary/20 bg-card overflow-hidden shadow-xl shadow-primary/10">
-        {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-border bg-gradient-to-r from-primary/10 via-transparent to-primary/5">
-          <div className="flex items-center gap-3">
-            <div className="p-2 rounded-xl bg-primary/20">
-              <Icon className="w-5 h-5 text-primary" />
-            </div>
-            <div>
-              <h3 className="font-heading text-lg font-semibold text-foreground flex items-center gap-2">
-                {project.title}
-                <span className="px-2 py-0.5 rounded-full bg-green-500/20 text-green-400 text-[10px] font-bold uppercase tracking-wider animate-pulse">Live</span>
-              </h3>
-              <p className="text-primary/60 text-xs font-heading">{project.subtitle}</p>
-            </div>
+      <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-border bg-gradient-to-r from-primary/10 via-transparent to-primary/5">
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="p-2 rounded-xl bg-primary/20">
+            <Icon className="w-4 h-4 text-primary" />
           </div>
-          <div className="flex items-center gap-3">
-            <div className="flex gap-1.5">
-              {project.tags.map((tag) => (
-                <span key={tag} className="px-2.5 py-1 rounded-full bg-secondary text-secondary-foreground text-[10px] font-medium border border-border hidden sm:inline-block">
-                  {tag}
-                </span>
-              ))}
-            </div>
-            <a
-              href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary text-primary-foreground text-xs font-medium hover:scale-105 transition-transform"
-            >
-              <ExternalLink className="w-3 h-3" /> Open Full App
-            </a>
-          </div>
+          <h3 className="font-heading text-base font-semibold text-foreground flex items-center gap-2 min-w-0">
+            <span>{project.title}</span>
+            <span className="hidden sm:inline px-2 py-0.5 rounded-full bg-green-500/20 text-green-400 text-[10px] font-bold uppercase tracking-wider animate-pulse">Live</span>
+          </h3>
         </div>
-
-        {/* Phone mockup with iframe */}
-        <div className="grid md:grid-cols-[1fr_280px] gap-0">
-          {/* Desktop iframe */}
-          <div className="relative bg-muted/30 p-4">
-            <div className="rounded-lg overflow-hidden border border-border/50 shadow-inner bg-background">
-              <div className="flex items-center gap-2 px-3 py-2 bg-muted/50 border-b border-border/50">
-                <div className="flex gap-1.5">
-                  <div className="w-2.5 h-2.5 rounded-full bg-red-400/60" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-yellow-400/60" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-green-400/60" />
-                </div>
-                <div className="flex-1 text-center">
-                  <span className="text-[10px] text-muted-foreground font-mono">{project.link?.replace(/^https?:\/\//, '').replace(/\/$/, '')}</span>
-                </div>
-              </div>
-              <div 
-                className={`relative transition-all duration-300 ${isInteracting ? 'ring-2 ring-primary/40' : ''}`}
-                onMouseEnter={() => setIsInteracting(true)}
-                onMouseLeave={() => setIsInteracting(false)}
-              >
-                <iframe
-                  src={project.embedUrl}
-                  className="w-full h-[420px] border-0"
-                  title={project.title}
-                  loading="lazy"
-                  allow="accelerometer; camera; geolocation"
-                />
-                {!isInteracting && (
-                  <div className="absolute inset-0 flex items-center justify-center bg-background/30 backdrop-blur-[1px] cursor-pointer transition-opacity">
-                    <div className="flex flex-col items-center gap-2 text-foreground">
-                      <Smartphone className="w-8 h-8 text-primary animate-bounce" />
-                      <span className="text-sm font-medium">Click to interact with the app</span>
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-
-          {/* Side info panel */}
-          <div className="p-6 border-l border-border/50 flex flex-col justify-center bg-gradient-to-b from-primary/5 to-transparent hidden md:flex">
-            <Icon className="w-10 h-10 text-primary mb-4" />
-            <p className="text-muted-foreground text-sm leading-relaxed mb-6">
-              {project.description}
-            </p>
-            <div className="space-y-3">
-              <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                <div className="w-1.5 h-1.5 rounded-full bg-green-400" />
-                Interactive live demo
-              </div>
-              <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                <div className="w-1.5 h-1.5 rounded-full bg-primary" />
-                Click iframe to interact
-              </div>
-              <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                <div className="w-1.5 h-1.5 rounded-full bg-yellow-400" />
-                Open full app in new tab
-              </div>
-            </div>
-          </div>
-        </div>
+        <a
+          href={project.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary text-primary-foreground text-xs font-medium hover:scale-105 transition-transform"
+        >
+          <ExternalLink className="w-3 h-3" /> Open App
+        </a>
       </div>
+
+      <div
+        className={`relative h-56 overflow-hidden bg-background ${isInteracting ? "ring-2 ring-inset ring-primary/40" : ""}`}
+        onMouseEnter={() => setIsInteracting(true)}
+        onMouseLeave={() => setIsInteracting(false)}
+      >
+        <iframe
+          src={project.embedUrl}
+          className="absolute top-0 left-0 w-[200%] h-[200%] scale-50 origin-top-left border-0"
+          title={project.title}
+          loading="lazy"
+          allow="accelerometer; camera; geolocation"
+        />
+        {!isInteracting && (
+          <div className="absolute inset-0 flex items-center justify-center bg-background/30 backdrop-blur-[1px] cursor-pointer">
+            <div className="flex items-center gap-2 text-foreground px-4 py-2 rounded-full bg-background/80 border border-border">
+              <Smartphone className="w-4 h-4 text-primary" />
+              <span className="text-xs font-medium">Click to interact</span>
+            </div>
+          </div>
+        )}
+      </div>
+
+      <p className="text-muted-foreground text-xs leading-relaxed p-4 border-t border-border">{project.description}</p>
     </motion.div>
   );
 };
@@ -273,9 +241,11 @@ const ProjectsSection = () => {
                           </span>
                         ))}
                       </div>
-                      <span className="inline-flex items-center gap-2 text-primary text-sm font-medium opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300 cursor-pointer">
-                        {project.link ? "Open Folder" : "View Details"} <ArrowRight className="w-4 h-4" />
-                      </span>
+                      {project.link && (
+                        <span className="inline-flex items-center gap-2 text-primary text-sm font-medium opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300 cursor-pointer">
+                          Open Folder <ArrowRight className="w-4 h-4" />
+                        </span>
+                      )}
                     </div>
                   </div>
                 </Wrapper>
@@ -286,9 +256,11 @@ const ProjectsSection = () => {
 
         {/* Featured EcoScan Embed */}
         {/* Featured Live Demo Embeds */}
-        {projects.filter(p => p.embedUrl).map((project) => (
-          <LiveDemoEmbed key={project.title} project={project} />
-        ))}
+        <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto mt-10">
+          {projects.filter(p => p.embedUrl).map((project) => (
+            <LiveDemoEmbed key={project.title} project={project} />
+          ))}
+        </div>
       </div>
     </section>
   );

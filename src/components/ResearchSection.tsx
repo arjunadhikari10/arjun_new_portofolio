@@ -4,11 +4,11 @@ import { FlaskConical, DollarSign } from "lucide-react";
 import { researchItems } from "@/lib/cv-profile";
 
 const statusConfig = {
+  accepted: { label: "Accepted", color: "bg-green-500/15 text-green-500 border-green-500/30" },
   "under-review": { label: "Under Review", color: "bg-primary/20 text-primary border-primary/30" },
-  "under-revision": { label: "Manuscript Under Revision", color: "bg-primary/20 text-primary border-primary/30" },
-  preparation: { label: "Manuscript Preparation", color: "bg-secondary text-muted-foreground border-border" },
+  completed: { label: "Manuscript Completed", color: "bg-secondary text-muted-foreground border-border" },
+  preparation: { label: "In Preparation", color: "bg-secondary text-muted-foreground border-border" },
   ongoing: { label: "Ongoing Research", color: "bg-secondary text-muted-foreground border-border" },
-  unspecified: { label: "Research Manuscript", color: "bg-secondary text-muted-foreground border-border" },
 };
 
 const ResearchSection = () => {

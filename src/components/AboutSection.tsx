@@ -29,7 +29,7 @@ const AboutSection = () => {
             >
               <div className="w-64 h-80 rounded-2xl overflow-hidden glow bg-gradient-to-br from-primary/20 to-accent/10">
                 <img
-                  src="https://i.postimg.cc/6pYSqjQz/Subject-2.png"
+                  src="/images/portrait.png"
                   alt="Arjun Adhikari"
                   className="w-full h-full object-contain mix-blend-normal"
                 />
@@ -45,13 +45,13 @@ const AboutSection = () => {
               <span className="text-gradient">Explorer.</span>
             </h2>
             <p className="text-muted-foreground text-lg leading-relaxed mb-4">
-              I'm a Civil Engineering graduate of <span className="text-foreground font-medium">Pulchowk Campus, IOE, Tribhuvan University</span> — originally from the lake city of Pokhara. I completed my degree in 2026 with 74.02% (First Division). My work sits at the intersection of geotechnical engineering, computational geomechanics, and geospatial analysis.
+              I'm a Civil Engineering graduate of <span className="text-foreground font-medium">Pulchowk Campus, IOE, Tribhuvan University</span> — originally from the lake city of Pokhara. I completed my degree in 2026 (First Division). My work sits at the intersection of geotechnical engineering, computational geomechanics, and geospatial analysis.
             </p>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              My research focuses on <span className="text-foreground">groundwater modeling</span>, <span className="text-foreground">slope stability and landslides</span>, and <span className="text-foreground">hydro-mechanical geohazards</span>. My groundwater manuscript is under review at PLOS Sustainability and Transformation, with further work on GLOF modelling, excavation support, and soil–structure interaction.
+              My research focuses on <span className="text-foreground">landslides and avalanches</span>, <span className="text-foreground">slope stability and mass-flow runout</span>, <span className="text-foreground">groundwater</span>, and <span className="text-foreground">tunnels and excavations</span>. My groundwater, Gyapche landslide and excavation manuscripts are under review, and three conference papers have been accepted.
             </p>
             <p className="text-muted-foreground leading-relaxed mb-8">
-              I work as an Engineer at Central Material Testing Laboratory and Consultancy Services (CMTL), carrying out site coordination and material and geotechnical testing. Previously, I investigated Kaligandaki Corridor landslides as a research intern at NAST. I aim to pursue a Master's in Geotechnical Engineering, with interests in seismic engineering, soil stabilization, and soil–structure interaction.
+              I work as an Engineer at Central Material Testing Laboratory and Consultancy Services (CMTL), where laboratory and field testing are a large part of my work. Previously, I investigated Kaligandaki Corridor landslides as a research intern at NAST. I am seeking graduate research opportunities in Geotechnical Engineering.
             </p>
 
             <div className="grid grid-cols-2 gap-3">

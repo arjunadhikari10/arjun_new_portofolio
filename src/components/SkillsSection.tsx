@@ -15,6 +15,7 @@ interface SkillCategory {
   icon: React.ElementType;
   title: string;
   skills: Skill[];
+  also?: string[];
 }
 
 const levelColors: Record<SkillLevel, string> = {
@@ -33,6 +34,7 @@ const categories: SkillCategory[] = [
   {
     icon: Code,
     title: "Programming & Data Science",
+    also: ["Python", "Supervised learning", "Statistical & probabilistic modeling"],
     skills: [
       { name: "NumPy & Pandas", level: "Expert", percent: 90, tooltip: "Data wrangling, analysis & geospatial scripting" },
       { name: "Machine Learning (Scikit-learn)", level: "Advanced", percent: 75, tooltip: "ML models for landslide susceptibility & prediction" },
@@ -43,6 +45,7 @@ const categories: SkillCategory[] = [
   {
     icon: Map,
     title: "GIS & Modeling",
+    also: ["PLAXIS 2D/3D", "GNSS static & RTK positioning"],
     skills: [
       { name: "QGIS", level: "Advanced", percent: 78, tooltip: "Spatial analysis, terrain modeling, land-use mapping" },
       { name: "ArcGIS Pro", level: "Advanced", percent: 75, tooltip: "Geodatabase management & geoprocessing" },
@@ -76,7 +79,6 @@ const currentlyLearning = [
   "ETABS",
   "LaTeX",
   "Google Earth Engine",
-  "Plaxis 2D",
 ];
 
 const SkillBar = ({ skill, delay }: { skill: Skill; delay: number }) => {
@@ -151,6 +153,15 @@ const SkillsSection = () => {
                 {cat.skills.map((skill, si) => (
                   <SkillBar key={skill.name} skill={skill} delay={ci * 0.1 + si * 0.1} />
                 ))}
+                {cat.also && (
+                  <div className="flex flex-wrap gap-2 pt-2">
+                    {cat.also.map((item) => (
+                      <span key={item} className="px-3 py-1 rounded-full bg-secondary text-secondary-foreground text-xs font-medium border border-border">
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
             </motion.div>
           ))}
